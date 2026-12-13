@@ -1,0 +1,160 @@
+--create tables
+
+--1.EMPLOYEE
+CREATE TABLE EMPLOYEE (
+EmployeeID NUMBER PRIMARY KEY,
+EmployeeName VARCHAR2(15) NOT NULL,
+Street VARCHAR2(10) NOT NULL,
+City VARCHAR2(10)
+);
+
+--2.COMPANY
+CREATE TABLE COMPANY (
+CompanyID NUMBER PRIMARY KEY,
+CompanyName VARCHAR2(25) NOT NULL,
+City VARCHAR2(10)
+);
+
+--3.WORKS
+CREATE TABLE WORKS (
+EmployeeID NUMBER,
+CompanyID NUMBER,
+Salary NUMBER(7,2) NOT NULL
+);
+
+--4.MANAGES
+CREATE TABLE MANAGES (
+EmployeeID NUMBER,
+ManagerID NUMBER
+);
+
+
+--Insert data into tables
+
+--1.EMPLOYEE 
+INSERT INTO EMPLOYEE VALUES (1,'A','A_STREET','RAJKOT');
+INSERT INTO EMPLOYEE VALUES (2,'B','B_STREET','JUNAGADH');
+INSERT INTO EMPLOYEE VALUES (3,'C','C_STREET','MORBI');
+INSERT INTO EMPLOYEE VALUES (4,'D','D_STREET','RAJKOT');
+INSERT INTO EMPLOYEE VALUES (5,'E','E_STREET','JUNAGADH');
+INSERT INTO EMPLOYEE VALUES (6,'F','F_STREET','MORBI');
+INSERT INTO EMPLOYEE VALUES (7,'G','G_STREET','RAJKOT');
+INSERT INTO EMPLOYEE VALUES (8,'H','H_STREET','JUNAGADH');
+INSERT INTO EMPLOYEE VALUES (9,'I','I_STREET','MORBI');
+INSERT INTO EMPLOYEE VALUES (10,'J','J_STREET','RAJKOT');
+
+--2.COMPANY 
+INSERT INTO COMPANY VALUES (101,'SMALL_BANK_CORPORATION','MORBI');
+INSERT INTO COMPANY VALUES (102,'FIRST_BANK_CORPORATION','RAJKOT');
+INSERT INTO COMPANY VALUES (103,'SMALL_BANK_CORPORATION','MORBI');
+INSERT INTO COMPANY VALUES (104,'FIRST_BANK_CORPORATION','RAJKOT');
+INSERT INTO COMPANY VALUES (105,'SMALL_BANK_CORPORATION','MORBI');
+
+--3.WORKS
+INSERT INTO WORKS VALUES (1,101,10000);
+INSERT INTO WORKS VALUES (2,102,20000);
+INSERT INTO WORKS VALUES (3,103,15000);
+INSERT INTO WORKS VALUES (4,104,7000);
+INSERT INTO WORKS VALUES (5,105,8000);
+
+--4.MANAGES
+INSERT INTO MANAGES VALUES (1,111);
+INSERT INTO MANAGES VALUES (2,222);
+INSERT INTO MANAGES VALUES (3,333);
+INSERT INTO MANAGES VALUES (4,444);
+INSERT INTO MANAGES VALUES (5,555);
+
+
+--Perform queries
+
+--1.Display all records from EMPLOYEE
+SELECT * FROM EMPLOYEE;
+
+--2.Display all records from COMPANY
+SELECT * FROM COMPANY;
+
+--3.Display all records from WORKS
+SELECT * FROM WORKS;
+
+--4.Display all records from MANAGES
+SELECT * FROM MANAGES;
+
+--5.Display employee names only
+SELECT EmployeeName FROM EMPLOYEE;
+
+--6.Display employee names and city
+SELECT EmployeeName, City FROM EMPLOYEE;
+
+--7.Display employees who live in RAJKOT
+SELECT EmployeeName FROM EMPLOYEE
+WHERE City='RAJKOT';
+
+--8.Display employees who live in MORBI
+SELECT EmployeeName FROM EMPLOYEE
+WHERE City='MORBI';
+
+--9.Display employee id and salary greater than 10000
+SELECT EmployeeID, Salary FROM WORKS
+WHERE Salary > 10000;
+
+--10.Display employee id and salary between 8000 and 20000
+SELECT EmployeeID, Salary FROM WORKS
+WHERE Salary BETWEEN 8000 AND 20000;
+
+--11.Display employees working in CompanyID 101
+SELECT EmployeeID FROM WORKS
+WHERE CompanyID = 101;
+
+--12.Count total number of employees
+SELECT COUNT(*) FROM EMPLOYEE;
+
+--13.Find maximum salary
+SELECT MAX(Salary) FROM WORKS;
+
+--14.Find minimum salary
+SELECT MIN(Salary) FROM WORKS;
+
+--15.Find average salary
+SELECT AVG(Salary) FROM WORKS;
+
+--16.Display employees ordered by name
+SELECT * FROM EMPLOYEE
+ORDER BY EmployeeName;
+
+--17.Display employees ordered by city
+SELECT * FROM EMPLOYEE
+ORDER BY City;
+
+--18.Display salary in descending order
+SELECT * FROM WORKS
+ORDER BY Salary DESC;
+
+--19.Display employee name with salary (using JOIN)
+SELECT E.EmployeeName, W.Salary
+FROM EMPLOYEE E, WORKS W
+WHERE E.EmployeeID = W.EmployeeID;
+
+--20.Display employee name with company name (using JOIN)
+SELECT E.EmployeeName, C.CompanyName
+FROM EMPLOYEE E, WORKS W, COMPANY C
+WHERE E.EmployeeID = W.EmployeeID
+AND W.CompanyID = C.CompanyID;
+
+--21.Display employee name, company name and salary
+SELECT E.EmployeeName, C.CompanyName, W.Salary
+FROM EMPLOYEE E, WORKS W, COMPANY C
+WHERE E.EmployeeID = W.EmployeeID
+AND W.CompanyID = C.CompanyID;
+
+--22.Update salary of employee with ID 1
+UPDATE WORKS
+SET Salary = 12000
+WHERE EmployeeID = 1;
+
+--23.Delete employee record with ID 10
+DELETE FROM EMPLOYEE
+WHERE EmployeeID = 10;
+
+--24.Insert a new employee record
+INSERT INTO EMPLOYEE
+VALUES (11,'K','K_STREET','RAJKOT');
