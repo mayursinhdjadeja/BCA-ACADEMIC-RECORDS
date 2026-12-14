@@ -1,0 +1,32 @@
+<html>
+<head>
+    <title>Audio, Video and SVG Animation</title>
+</head>
+<body>
+    <h1 align="center">Multimedia in HTML</h1>
+    <!-- Audio -->
+    <h2>Audio Player</h2>
+    <audio controls>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <hr>
+    <!-- Video -->
+    <h2>Video Player</h2>
+    <video width="500" height="300" controls>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+    <hr>
+    <!-- SVG Animation -->
+    <h2>SVG Animation</h2>
+    <svg width="600" height="150" style="border:1px solid black">
+        <circle cx="50" cy="75" r="30" fill="red">
+            <animate
+                attributeName="cx"
+                from="50"
+                to="550"
+                dur="5s"
+                repeatCount="indefinite" />
+        </circle>
+    </svg>
+</body>
+</html>

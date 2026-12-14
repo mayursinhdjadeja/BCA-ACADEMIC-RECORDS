@@ -1,0 +1,61 @@
+<html>
+<head>
+    <title>Canvas Animation & URL Encoding</title>
+    <style>
+        body 
+        {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        canvas 
+        {
+            border: 2px solid black;
+        }
+        input 
+        {
+            padding: 5px;
+            width: 250px;
+        }
+        button 
+        {
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Canvas Animation</h1>
+    <canvas id="myCanvas" width="500" height="150"></canvas>
+    <hr>
+    <h1>URL Encoding</h1>
+    <input type="text" id="txt" placeholder="Enter text here">
+    <button onclick="encodeURL()">Encode</button>
+    <p><b>Encoded URL:</b></p>
+    <p id="result"></p>
+    <script>
+        var canvas = document.getElementById("myCanvas");
+        var ctx = canvas.getContext("2d");
+        var x = 20;
+        function animate() 
+        {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.arc(x, 75, 20, 0, 2 * Math.PI);
+            ctx.fillStyle = "blue";
+            ctx.fill();
+            x += 2;
+            if (x > canvas.width) 
+            {
+                x = 0;
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+        function encodeURL() 
+        {
+            var text = document.getElementById("txt").value;
+            var encoded = encodeURIComponent(text);
+            document.getElementById("result").innerHTML = encoded;
+        }
+    </script>
+</body>
+</html>

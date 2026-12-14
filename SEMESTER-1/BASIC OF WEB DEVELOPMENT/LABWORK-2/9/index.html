@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML5 Drag and Drop</title>
+    <style>
+        #drag {
+            width: 100px;
+            height: 100px;
+            background-color: orange;
+            text-align: center;
+            line-height: 100px;
+            cursor: move;
+        }
+        #drop {
+            width: 300px;
+            height: 200px;
+            border: 2px dashed black;
+            margin-top: 20px;
+            text-align: center;
+            line-height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML5 Drag and Drop</h1>
+    <div id="drag" draggable="true">
+        Drag Me
+    </div>
+    <div id="drop">
+        Drop Here
+    </div>
+    <script>
+        var dragItem = document.getElementById("drag");
+        var dropBox = document.getElementById("drop");
+
+        dragItem.addEventListener("dragstart", function (e) 
+        {
+            e.dataTransfer.setData("text", e.target.id);
+        });
+        dropBox.addEventListener("dragover", function (e) 
+        {
+            e.preventDefault();
+        });
+        dropBox.addEventListener("drop", function (e) 
+        {
+            e.preventDefault();
+            var data = e.dataTransfer.getData("text");
+            e.target.appendChild(document.getElementById(data));
+        });
+    </script>
+</body>
+</html>
