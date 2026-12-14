@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <script>
+        function showData() 
+        {
+            var fname = document.getElementById("fname").value;
+            var lname = document.getElementById("lname").value;
+            var email = document.getElementById("email").value;
+
+            if (fname == "" || lname == "") 
+            {
+                alert("Name cannot be empty");
+                return;
+            }
+            if (!email.includes("@")) 
+            {
+                alert("Invalid Email");
+                return;
+            }
+            var comments = document.getElementById("comments").value;
+            var win = window.open();
+            win.document.write("First Name: " + fname + "<br>");
+            win.document.write("Last Name: " + lname + "<br>");
+            win.document.write("Email: " + email + "<br>");
+            win.document.write("Comments: " + comments);
+        }
+    </script>
+</head>
+<body>
+
+First Name:
+<input type="text" id="fname"><br><br>
+
+Last Name:
+<input type="text" id="lname"><br><br>
+
+Email:
+<input type="text" id="email"><br><br>
+
+Comments:
+<textarea id="comments"></textarea><br><br>
+<input type="button" value="Submit" onclick="showData()">
+<input type="reset" value="Reset">
+
+</body>
+</html>

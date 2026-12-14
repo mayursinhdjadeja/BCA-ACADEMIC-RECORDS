@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Train Reservation</title>
+    <script>
+        function validateForm() 
+        {
+            var codePattern = /^[A-Za-z]{3}$/;
+            var datePattern = /^\d{2}\/\d{2}\/\d{2}$/;
+            var source = document.getElementById("source").value;
+            var destination = document.getElementById("destination").value;
+            var date = document.getElementById("date").value;
+            var tickets = document.getElementById("tickets").value;
+
+            if (!codePattern.test(source)) 
+            {
+                alert("Source code must be 3 characters");
+                return false;
+            }
+            if (!codePattern.test(destination)) 
+            {
+                alert("Destination code must be 3 characters");
+                return false;
+            }
+            if (!datePattern.test(date)) 
+            {
+                alert("Date format should be DD/MM/YY");
+                return false;
+            }
+            if (isNaN(tickets)) 
+            {
+                alert("Tickets must be numeric");
+                return false;
+            }
+            alert("Reservation Successful");
+        }
+    </script>
+</head>
+<body>
+
+<form>
+
+Source:
+<input type="text" id="source"><br><br>
+
+Destination:
+<input type="text" id="destination"><br><br>
+
+Train No:
+<input type="text"><br><br>
+
+Date (DD/MM/YY):
+<input type="text" id="date"><br><br>
+
+Number of Tickets:
+<input type="text" id="tickets"><br><br>
+
+<input type="button" value="Submit" onclick="validateForm()">
+
+</form>
+
+</body>
+</html>

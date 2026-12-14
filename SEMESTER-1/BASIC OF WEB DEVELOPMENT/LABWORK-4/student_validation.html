@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Validation Form</title>
+    <script>
+        function validateForm() 
+        {
+            var name = document.getElementById("name").value;
+            var age = document.getElementById("age").value;
+            var gender = document.getElementById("gender").value;
+            var namePattern = /^[A-Za-z]+$/;
+
+            if (!name.match(namePattern)) 
+            {
+                alert("Name should contain only alphabets");
+                return false;
+            }
+            if (gender.length != 1) 
+            {
+                alert("Gender should be 1 character only");
+                return false;
+            }
+            if (age < 1 || age > 100) 
+            {
+                alert("Age must be between 1 and 100");
+                return false;
+            }
+            alert("Validation Successful");
+        }
+    </script>
+</head>
+<body>
+<form>
+    Name: <input type="text" id="name"><br><br>
+    Age: <input type="number" id="age"><br><br>
+    Gender: <input type="text" id="gender"><br><br>
+    <input type="button" value="Submit" onclick="validateForm()">
+</form>
+</body>
+</html>

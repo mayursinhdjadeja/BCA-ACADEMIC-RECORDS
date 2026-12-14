@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location Object</title>
+</head>
+<body>
+
+<button onclick="showLocation()">
+Show Location Details
+</button>
+
+<p id="demo"></p>
+
+<script>
+function showLocation() 
+{
+    document.getElementById("demo").innerHTML =
+    "Href: " + location.href + "<br>" +
+    "Host: " + location.host + "<br>" +
+    "Hostname: " + location.hostname + "<br>" +
+    "Pathname: " + location.pathname + "<br>" +
+    "Protocol: " + location.protocol;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort Names</title>
+</head>
+<body>
+
+Enter Names (comma separated):<br>
+<textarea id="names"></textarea><br><br>
+
+<button onclick="sortNames()">Sort</button>
+
+<br><br>
+
+Sorted Names:<br>
+<textarea id="result"></textarea>
+
+<script>
+function sortNames() 
+{
+    var names = document.getElementById("names").value;
+    var arr = names.split(",");
+    arr.sort();
+    document.getElementById("result").value =
+    arr.join(", ");
+}
+</script>
+
+</body>
+</html>

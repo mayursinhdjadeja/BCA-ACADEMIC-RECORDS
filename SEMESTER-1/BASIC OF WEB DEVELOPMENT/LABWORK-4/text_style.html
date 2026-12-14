@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Style</title>
+</head>
+<body>
+
+Text:
+<input type="text" id="txt"><br><br>
+
+Font Size:
+<input type="number" id="size"><br><br>
+
+Font Name:
+<input type="text" id="font"><br><br>
+
+<button onclick="applyStyle()">Apply</button>
+
+<p id="result">Sample Text</p>
+
+<script>
+function applyStyle() 
+{
+    var text = document.getElementById("txt").value;
+    var size = document.getElementById("size").value;
+    var font = document.getElementById("font").value;
+    var p = document.getElementById("result");
+    p.innerHTML = text;
+    p.style.fontSize = size + "px";
+    p.style.fontFamily = font;
+}
+</script>
+
+</body>
+</html>

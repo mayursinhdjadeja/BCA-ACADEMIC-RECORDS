@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Buttons</title>
+    <script>
+        function redColor() 
+        {
+            document.body.style.background = "red";
+            document.body.style.color = "white";
+            document.getElementById("msg").innerHTML = "Red Color Selected";
+        }
+        function blueColor() 
+        {
+            document.body.style.background = "blue";
+            document.body.style.color = "white";
+            document.getElementById("msg").innerHTML = "Blue Color Selected";
+        }
+        function greenColor() 
+        {
+            document.body.style.background = "green";
+            document.body.style.color = "white";
+            document.getElementById("msg").innerHTML = "Green Color Selected";
+        }
+    </script>
+</head>
+<body>
+
+<h2 id="msg">Select Color</h2>
+
+<button onclick="redColor()">Red</button>
+<button onclick="blueColor()">Blue</button>
+<button onclick="greenColor()">Green</button>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Events</title>
+</head>
+<body>
+
+<input type="text"
+       onfocus="msg('Focus Event')"
+       onblur="msg('Blur Event')">
+
+<br><br>
+
+<button onclick="msg('Click Event')">
+Click Me
+</button>
+
+<br><br>
+
+<select onchange="msg('Change Event')">
+    <option>Select</option>
+    <option>Java</option>
+    <option>JavaScript</option>
+</select>
+
+<p id="demo"></p>
+
+<script>
+function msg(text) 
+{
+    document.getElementById("demo").innerHTML = text;
+}
+</script>
+
+</body>
+</html>
